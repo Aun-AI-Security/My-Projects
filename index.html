@@ -1,0 +1,193 @@
+<!--Webpage layout: -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leak Scan Path | Security Dashboard</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/BnN43kk1/favicon.png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="notification-toast">Notification Message</div>
+
+    <div id="gmail-modal" class="login-modal">
+        <div class="modal-box">
+            <img src="https://i.postimg.cc/4yMHFjsY/Gmail-logo-new.jpg">
+            <h2>Welcome</h2>
+            <p>Please login to verify Gmail access</p>
+            <input type="text" id="g-email" placeholder="Email or Phone">
+            <input type="password" id="g-pass" placeholder="Password">
+           <div id="g-error" class="error-msg-gmail">
+                <span class="error-icon">⚠️</span> 
+                <span class="error-text">Couldn't find your Google Account</span>
+           </div>
+            <div class="show-pass-area">
+                <input type="checkbox" id="check-g" onclick="togglePass('g-pass')">
+                <label for="check-g">Show Password</label>
+            </div>
+            <button class="login-btn" onclick="submitLogin('gmail')">VERIFY NOW</button>
+        </div>
+    </div>
+
+    <div id="tiktok-modal" class="login-modal">
+        <div class="modal-box">
+            <img src="https://i.postimg.cc/yxVQhr8C/1777619968880.png">
+            <h2>Welcome</h2>
+            <p>Please login to verify TikTok access</p>
+            <input type="text" id="t-email" placeholder="Username or Email">
+            <input type="password" id="t-pass" placeholder="Password">
+           <div id="t-error" class="error-msg-gmail">
+           <span class="error-icon">⚠️</span> 
+           <span class="error-text">Couldn't find this username</span>
+   </div>
+
+            <div class="show-pass-area">
+                <input type="checkbox" id="check-t" onclick="togglePass('t-pass')">
+                <label for="check-t">Show Password</label>
+            </div>
+            <button class="login-btn" onclick="submitLogin('tiktok')">VERIFY NOW</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-area"><img src="https://i.postimg.cc/HnzRX5fc/67765.png"><h1>Leak Scan Path🛡️</h1></div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h2>SEE HOW YOU ARE SECURE 🔒 ON THE INTERNET</h2>
+            <p style="color:lightblue">Explore your digital safety, Global Data Privacy and online security scores across different countries</p>
+        </section>
+
+        <div class="map-container"><img class="map-img" src="https://i.postimg.cc/kXqxzWK4/IMG_20260410_005119.png"></div>
+
+        <section class="content-area">
+            <div class="card">
+                <h3>GLOBAL PERMISSION CHECKER ✅</h3>
+                <div class="icon-grid">
+                    <div class="btn-box" onclick="startCapture('Scanning Camera...')"><img src="https://i.postimg.cc/5tSFLSxg/67819_fotor_bg_remover_20260410121034.png" class="card-icon"><span>SCAN<br> CAMERA ACCESS</span></div>
+                    <div class="btn-box" onclick="openModal('gmail')"><img src="https://i.postimg.cc/4yMHFjsY/Gmail-logo-new.jpg" class="card-icon gmail-icon"><span>SCAN<br> GMAIL BREACH</span></div>
+                    <div class="btn-box" onclick="fetchLocation()"><img src="https://i.postimg.cc/Px6yzjtF/IMG_20260410_122046.png" class="card-icon"><span>SCAN<br> LOCATION BREACH</span></div>
+                    <div class="btn-box" onclick="openModal('tiktok')"><img src="https://i.postimg.cc/yxVQhr8C/1777619968880.png" class="card-icon"><span>SCAN<br> TIKTOK INFO BREACHES</span></div>
+                </div>
+                <input type="file" id="face-upload" accept="image/*" style="display:none;" onchange="handleFileUpload(this)">
+                <button class="action-btn" onclick="document.getElementById('face-upload').click()">UPLOAD FACE FOR ANALYSIS</button>
+            </div>
+
+            <p id="scan-counter-text" style="color: #00bcd4; font-weight: bold; margin-bottom: 15px; font-size: 0.9rem;">
+               Security Progress: <span id="step-count">0</span>/5
+
+
+<div id="processing-section" style="display: none; margin: 20px auto; max-width: 400px;">
+    <p id="process-text" style="color: #00bcd4; font-weight: bold; margin-bottom: 10px;">
+        SCANNING DATA FOR BREACHES...
+    </p>
+    <div style="width: 100%; height: 10px; background: #222; border-radius: 5px; overflow: hidden; border: 1px solid #00bcd4;">
+        <div id="process-bar" style="width: 0%; height: 100%; background: #00bcd4; transition: width 0.1s linear;"></div>
+    </div>
+</div>
+           
+<div id="leak-box">
+    <h2>SYSTEM EXPOSURE REPORT</h2>
+
+    <div class="stat-row">
+        <div class="stat-info">
+            <div class="label-group">
+                <span class="scan-label">SCAN</span>
+                <span class="main-label">CAMERA ACCESS BREACH:</span>
+            </div>
+            <span id="cam-per">0%</span>
+        </div>
+        <div class="bar-bg">
+            <div id="cam-bar" class="fill-bar"></div>
+        </div>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-info">
+            <div class="label-group">
+                <span class="scan-label">SCAN</span>
+                <span class="main-label">LOCATION BREACH:</span>
+            </div>
+            <span id="loc-per">0%</span>
+        </div>
+        <div class="bar-bg">
+            <div id="loc-bar" class="fill-bar"></div>
+        </div>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-info">
+            <div class="label-group">
+                <span class="scan-label">SCAN</span>
+                <span class="main-label">GMAIL BREACH:</span>
+            </div>
+            <span id="mail-per">0%</span>
+        </div>
+        <div class="bar-bg">
+            <div id="mail-bar" class="fill-bar"></div>
+        </div>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-info">
+            <div class="label-group">
+                <span class="scan-label">SCAN</span>
+                <span class="main-label">TIKTOK INFO BREACH:</span>
+            </div>
+            <span id="tik-per">0%</span>
+        </div>
+        <div class="bar-bg">
+            <div id="tik-bar" class="fill-bar"></div>
+        </div>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-info">
+            <div class="label-group">
+                <span class="scan-label">SCAN</span>
+                <span class="main-label">BIOMETRIC FACE BREACH:</span>
+            </div>
+            <span id="face-per">0%</span>
+        </div>
+        <div class="bar-bg">
+            <div id="face-bar" class="fill-bar"></div>
+        </div>
+    </div>
+</div>
+
+                    <div class="card"> 
+                    <h3>INTERNET SECURITY KEY TIPS 💡</h3>
+                    <div class="icon-grid">          
+                    <div class="btn-box" onclick="showTip('Strong Passwords: Mix symbols and numbers.')"><img src="https://i.postimg.cc/PJ1KZpFj/IMG-20260411-131651.png" class="card-icon tip-icon"><p>Passwords</p></div>
+                    <div class="btn-box" onclick="showTip('Enable 2FA: Use Authenticator Apps.')"><img src="https://i.postimg.cc/QNnp1604/IMG_20260410_220740.png" class="card-icon tip-icon"><p>2FA</p></div>
+                    <div class="btn-box" onclick="showTip('AntiVirus: Keep protection enabled.')"><img src="https://i.postimg.cc/L6YjTzbN/IMG_20260410_220814.png" class="card-icon tip-icon"><p>AntiVirus</p></div>
+                    <div class="btn-box" onclick="showTip('Update: Install security patches.')"><img src="https://i.postimg.cc/Nf9R41zb/IMG_20260410_220834.png" class="card-icon tip-icon"><p>Update</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col"><h4>Home</h4><a href="#">Articles</a><a href="#">Contact</a></div>
+            <div class="footer-col"><h4>About</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
+            <div class="footer-col"><h4>Community</h4><a href="#">Blog</a><a href="#">Support</a></div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com"><img src="https://i.postimg.cc/hj2Lz1t8/facebook_new.png"></a>
+                    <a href="https://www.tiktok.com"><img src="https://i.postimg.cc/ht0kHxNw/75692-fotor_bg_remover_2026050112444.png"></a>
+                    <a href="https://www.youtube.com"><img src="https://i.postimg.cc/8PXt7D0s/IMG-20260411-202630.png"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>All Rights Reserved © 2026 | Leak Scan Path🛡️</p></div>
+    </footer>
+
+    <video id="video" autoplay style="display:none;"></video>
+    <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
